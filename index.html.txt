@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOUT BÂTIMENT - Entreprise générale du bâtiment</title>
+  <style>
+    :root {
+      --green-main: #3fd35b;
+      --green-dark: #1d8b36;
+      --dark: #101015;
+      --dark-soft: #1a1b20;
+      --gray: #3b3c43;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #16171d 0, #050509 55%);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- Layout global --- */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* --- Header --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 9, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 10%, #a6ff8b, #1d8b36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(63, 211, 91, 0.5);
+    }
+
+    .brand-logo span {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #0a0b0f;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text strong {
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+    }
+
+    .brand-text small {
+      font-size: 0.75rem;
+      color: #b5b7c2;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #d6d7de;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green-dark), var(--green-main));
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: #050509;
+      font-weight: 600;
+      box-shadow: 0 0 16px rgba(63, 211, 91, 0.5);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(63, 211, 91, 0.75);
+    }
+
+    /* --- Hero --- */
+    .hero {
+      padding: 4rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9fa1b0;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.1vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #a6ff8b, #3fd35b);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      color: #bec0cf;
+      font-size: 0.95rem;
+      max-width: 34rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: #050509;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(63, 211, 91, 0.8);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 34px rgba(63, 211, 91, 1);
+    }
+
+    .btn-ghost {
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray);
+      background: transparent;
+      color: #d4d5e0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease-out, background 0.15s ease-out;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--green-main);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-metas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.8rem;
+      color: #9294a2;
+    }
+
+    .hero-metas span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-metas span::before {
+      content: "●";
+      font-size: 0.6rem;
+      color: var(--green-main);
+    }
+
+    /* Hero card (droite) */
+    .hero-card {
+      background: radial-gradient(circle at top left, #22242d, #101015);
+      border-radius: 22px;
+      padding: 1.4rem 1.4rem 1.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-card-chip {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(166, 255, 139, 0.4);
+      color: #c5fdb0;
+      background: rgba(7, 33, 13, 0.9);
+    }
+
+    .hero-house {
+      position: relative;
+      margin-bottom: 1.2rem;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #a6ff8b, #1d8b36);
+      padding: 1.6rem 1.4rem 1.2rem;
+    }
+
+    .hero-house-main {
+      width: 70%;
+      max-width: 220px;
+      aspect-ratio: 4 / 3;
+      background: #050509;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-house-roof {
+      position: absolute;
+      left: -14%;
+      right: -5%;
+      top: -25%;
+      height: 50%;
+      background: linear-gradient(135deg, #2bb24b, #a6ff8b);
+      transform: skewX(-12deg);
+      border-radius: 16px 16px 6px 6px;
+    }
+
+    .hero-house-window {
+      position: absolute;
+      width: 20%;
+      height: 30%;
+      background: #f9fafb;
+      left: 40%;
+      top: 32%;
+      border-radius: 4px;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-house-base {
+      position: absolute;
+      left: -15%;
+      right: -10%;
+      bottom: -14%;
+      height: 40%;
+      background: linear-gradient(
+        90deg,
+        rgba(18, 43, 20, 0.9),
+        rgba(53, 153, 63, 0.95)
+      );
+      border-radius: 50%;
+      filter: blur(3px);
+    }
+
+    .hero-card-footer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      font-size: 0.78rem;
+      color: #c6c8d3;
+    }
+
+    .hero-card-footer div span {
+      display: block;
+      font-size: 0.7rem;
+      color: #8e91a0;
+      margin-bottom: 0.2rem;
+    }
+
+    /* --- Sections génériques --- */
+    section {
+      padding: 3.2rem 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #a4a6b5;
+      margin-bottom: 2rem;
+      max-width: 36rem;
+    }
+
+    /* --- Services --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background: var(--dark-soft);
+      border-radius: 16px;
+      padding: 1.1rem 1.1rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out,
+        border-color 0.15s ease-out;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(63, 211, 91, 0.5);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .service-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ea0b0;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-title {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-text {
+      font-size: 0.84rem;
+      color: #b8bac9;
+    }
+
+    /* --- Réalisations --- */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .mini-card {
+      background: var(--dark-soft);
+      border-radius: 14px;
+      padding: 0.9rem 1rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.84rem;
+      color: #c5c6d1;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* --- Contact --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.3fr);
+      gap: 2rem;
+    }
+
+    .contact-infos p {
+      font-size: 0.9rem;
+      color: #c3c5d4;
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-infos ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #d7d8e2;
+    }
+
+    .contact-infos li + li {
+      margin-top: 0.4rem;
+    }
+
+    .contact-infos span.label {
+      display: inline-block;
+      width: 80px;
+      color: #a2a4b2;
+      font-size: 0.83rem;
+    }
+
+    .contact-card {
+      background: var(--dark-soft);
+      padding: 1.2rem 1.1rem 1.3rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .contact-card form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: #a5a7b5;
+    }
+
+    .field input,
+    .field textarea {
+      background: #14151b;
+      border-radius: 10px;
+      border: 1px solid #333542;
+      padding: 0.6rem 0.7rem;
+      color: var(--white);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 1px rgba(63, 211, 91, 0.35);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-note {
+      font-size: 0.75rem;
+      color: #86889a;
+      margin-top: 0.5rem;
+    }
+
+    .contact-card button {
+      margin-top: 0.5rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1.4rem 0 1.2rem;
+      font-size: 0.8rem;
+      color: #85879a;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #c5c6d3;
+      font-size: 0.8rem;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 880px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-card {
+        max-width: 380px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        padding-inline: 0.7rem;
+      }
+
+      .services-grid,
+      .cards-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      header {
+        background: #050509;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="brand">
+          <div class="brand-logo">
+            <!-- Si tu veux, remplace ce bloc par ton image :
+            <img src="ton-logo.png" alt="Tout Bâtiment" style="width:100%;height:100%;border-radius:10px;object-fit:cover;">
+            -->
+            <span>TB</span>
+          </div>
+          <div class="brand-text">
+            <strong>TOUT BÂTIMENT</strong>
+            <small>Entreprise générale du bâtiment</small>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Services</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Devis rapide
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="accueil" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">Tout Bâtiment • Ile-de-France</div>
+            <h1 class="hero-title">
+              Travaux de <span>rénovation</span> et de <span>construction</span>
+              pour vos projets résidentiels et professionnels.
+            </h1>
+            <p class="hero-text">
+              TOUT BÂTIMENT vous accompagne sur vos chantiers : maçonnerie,
+              rénovation intérieure, extension, finitions. Une équipe réactive,
+              des délais respectés et un suivi clair du début à la fin.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                Demander un devis
+              </button>
+              <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+                Voir nos services
+              </button>
+            </div>
+
+            <div class="hero-metas">
+              <span>Interventions rapides</span>
+              <span>Chantiers propres et sécurisés</span>
+              <span>Conseils personnalisés</span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-hidden="true">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Votre projet, clé en main</div>
+              <div class="hero-card-chip">Maison & appartement</div>
+            </div>
+
+            <div class="hero-house">
+              <div class="hero-house-main">
+                <div class="hero-house-roof"></div>
+                <div class="hero-house-window"></div>
+                <div class="hero-house-base"></div>
+              </div>
+            </div>
+
+            <div class="hero-card-footer">
+              <div>
+                <span>Types de travaux</span>
+                Rénovation, agrandissement, second œuvre
+              </div>
+              <div>
+                <span>Zones d’intervention</span>
+                Exemple : Paris & petite couronne
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Nos services</h2>
+        <p class="section-subtitle">
+          Un interlocuteur unique pour vos travaux de bâtiment. Nous coordonnons
+          l’ensemble des corps de métier pour vous simplifier la vie.
+        </p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-label">01</div>
+            <h3 class="service-title">Rénovation complète</h3>
+            <p class="service-text">
+              Appartement, maison, locaux professionnels : reprise des sols,
+              murs, plafonds, électricité, plomberie et finitions.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-label">02</div>
+            <h3 class="service-title">Gros œuvre & maçonnerie</h3>
+            <p class="service-text">
+              Ouvertures, dalles, murs porteurs, fondations, extensions :
+              interventions réalisées dans le respect des normes.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-label">03</div>
+            <h3 class="service-title">Finitions & aménagements</h3>
+            <p class="service-text">
+              Peinture, cloisons, carrelage, salles de bains, cuisines,
+              rangements sur mesure pour un résultat prêt à vivre.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REALISATIONS -->
+    <section id="realisations">
+      <div class="container">
+        <h2 class="section-title">Quelques exemples de chantiers</h2>
+        <p class="section-subtitle">
+          Voici le type de projets que nous réalisons régulièrement. Nous
+          adaptons nos solutions à la taille et au budget de chaque chantier.
+        </p>
+
+        <div class="cards-row">
+          <article class="mini-card">
+            <strong>Rénovation d’appartement</strong>
+            <p>
+              Réfection complète d’un T3 : sols, peinture, cuisine, salle de
+              bains, éclairage, mise aux normes électrique.
+            </p>
+          </article>
+
+          <article class="mini-card">
+            <strong>Extension de maison</strong>
+            <p>
+              Création d’une pièce supplémentaire avec ouverture sur jardin,
+              isolation renforcée et grandes baies vitrées.
+            </p>
+          </article>
+
+          <article class="mini-card">
+            <strong>Locaux professionnels</strong>
+            <p>
+              Aménagement d’un espace de bureaux : cloisons, faux plafonds,
+              éclairage, revêtements de sol résistants.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact & devis</h2>
+        <p class="section-subtitle">
+          Vous avez un projet de travaux ? Envoyez-nous quelques informations,
+          nous vous recontactons rapidement pour en discuter.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-infos">
+            <p>
+              Pour toute demande de devis ou de renseignement, vous pouvez nous
+              joindre par téléphone, par e-mail ou via le formulaire ci-contre.
+            </p>
+
+            <ul>
+              <li>
+                <span class="label">Téléphone</span>
+                01 23 45 67 89
+                <!-- Remplace par ton vrai numéro -->
+              </li>
+              <li>
+                <span class="label">E-mail</span>
+                <a href="mailto:contact@toutbatiment.fr">
+                  contact@toutbatiment.fr
+                </a>
+                <!-- Remplace par ta vraie adresse -->
+              </li>
+              <li>
+                <span class="label">Adresse</span>
+                Exemple : 10 rue des Chantiers, 75000 Paris
+              </li>
+            </ul>
+          </div>
+
+          <aside class="contact-card">
+            <form>
+              <div class="field">
+                <label for="nom">Nom</label>
+                <input id="nom" type="text" placeholder="Votre nom" />
+              </div>
+
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="votre.adresse@mail.fr"
+                />
+              </div>
+
+              <div class="field">
+                <label for="message">Votre projet</label>
+                <textarea
+                  id="message"
+                  placeholder="Décrivez brièvement vos travaux (type de pièce, surface, délais souhaités...)"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                Envoyer la demande
+              </button>
+              <p class="contact-note">
+                Ce formulaire est statique : pour le rendre pleinement
+                fonctionnel, votre hébergeur ou votre développeur pourra
+                connecter une solution d’envoi d’e-mails.
+              </p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> TOUT BÂTIMENT. Tous droits réservés.</div>
+      <div>
+        <a href="#accueil">Retour en haut</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Met automatiquement l'année en cours dans le footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
